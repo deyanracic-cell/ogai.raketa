@@ -1,0 +1,302 @@
+@prefix : <http://ogai.lovable.app/ontology/domain#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# =============================================================================
+# Онтология доменной структуры системы OGAI
+# Описывает иерархию: Домен → Артефакты → Онтологии → Тесты
+# =============================================================================
+
+<http://ogai.lovable.app/ontology/domain> rdf:type owl:Ontology ;
+    rdfs:label "Доменная структура OGAI"@ru ;
+    rdfs:comment "Онтология описывает структуру предметных областей, документов, глоссариев и тестовых данных в системе OGAI"@ru ;
+    owl:versionInfo "1.0.0" .
+
+# =============================================================================
+# КЛАССЫ
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Основные сущности
+# -----------------------------------------------------------------------------
+
+:Domain rdf:type owl:Class ;
+    rdfs:label "Предметная область"@ru ;
+    rdfs:comment "Логическая группировка знаний, документов и инструментов. Содержит артефакты, доменные онтологии и проекты."@ru .
+
+:Artifact rdf:type owl:Class ;
+    rdfs:label "Документ"@ru ;
+    rdfs:comment "Шаблон или структурированное описание документа предметной области. Может иметь связанные глоссарии и тестовые данные."@ru .
+
+:Ontology rdf:type owl:Class ;
+    rdfs:label "Онтология"@ru ;
+    rdfs:comment "Формализованное описание концептов и связей в формате TTL/OWL. Содержит облако ключевых слов и граф терминов."@ru .
+
+:TestData rdf:type owl:Class ;
+    rdfs:label "Тестовые данные"@ru ;
+    rdfs:comment "Набор входных данных, запросов и ожидаемых результатов для валидации обработки документов."@ru .
+
+:Project rdf:type owl:Class ;
+    rdfs:label "Проект"@ru ;
+    rdfs:comment "Контейнер для рабочих процессов в рамках предметной области."@ru .
+
+:Workflow rdf:type owl:Class ;
+    rdfs:label "Рабочий процесс"@ru ;
+    rdfs:comment "Последовательность шагов обработки документов с использованием AI-агентов."@ru .
+
+:Tool rdf:type owl:Class ;
+    rdfs:label "Инструмент"@ru ;
+    rdfs:comment "Внешний сервис или API, доступный для использования в рабочих процессах домена."@ru .
+
+# -----------------------------------------------------------------------------
+# Типы онтологий
+# -----------------------------------------------------------------------------
+
+:ArtifactOntology rdf:type owl:Class ;
+    rdfs:subClassOf :Ontology ;
+    rdfs:label "Онтология документа"@ru ;
+    rdfs:comment "Глоссарий терминов конкретного документа. Связь 1:1 с артефактом. Генерируется из описания/шаблона документа без использования ключевых слов."@ru .
+
+:DomainOntology rdf:type owl:Class ;
+    rdfs:subClassOf :Ontology ;
+    rdfs:label "Доменная онтология"@ru ;
+    rdfs:comment "Экспертный взгляд на предметную область. Множественная связь N:1 с доменом. Строится на основе облака ключевых слов с глубоким экспертным анализом."@ru .
+
+:ToolOntology rdf:type owl:Class ;
+    rdfs:subClassOf :Ontology ;
+    rdfs:label "Онтология инструментов"@ru ;
+    rdfs:comment "Системные ограничения и концепции типов инструментов (БД, API, MCP). Определяется глобальным каталогом."@ru .
+
+# -----------------------------------------------------------------------------
+# Компоненты онтологии
+# -----------------------------------------------------------------------------
+
+:ConceptCloud rdf:type owl:Class ;
+    rdfs:label "Облако ключевых слов"@ru ;
+    rdfs:comment "Набор ключевых терминов и концептов, определяющих фокус онтологии."@ru .
+
+:TTLGraph rdf:type owl:Class ;
+    rdfs:label "TTL-граф"@ru ;
+    rdfs:comment "Семантический граф связей между концептами в формате Turtle (TTL)."@ru .
+
+# =============================================================================
+# СВОЙСТВА ОБЪЕКТОВ (Object Properties)
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Иерархия Домен → Артефакт
+# -----------------------------------------------------------------------------
+
+:containsArtifact rdf:type owl:ObjectProperty ;
+    rdfs:domain :Domain ;
+    rdfs:range :Artifact ;
+    rdfs:label "содержит документ"@ru ;
+    rdfs:comment "Домен содержит артефакты (документы) предметной области."@ru .
+
+:belongsToDomain rdf:type owl:ObjectProperty ;
+    owl:inverseOf :containsArtifact ;
+    rdfs:domain :Artifact ;
+    rdfs:range :Domain ;
+    rdfs:label "принадлежит домену"@ru .
+
+# -----------------------------------------------------------------------------
+# Иерархия Артефакт → Онтология (artifact type)
+# -----------------------------------------------------------------------------
+
+:hasArtifactOntology rdf:type owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Artifact ;
+    rdfs:range :ArtifactOntology ;
+    rdfs:label "имеет глоссарий документа"@ru ;
+    rdfs:comment "Артефакт имеет ровно одну онтологию-глоссарий (связь 1:1)."@ru .
+
+:describesArtifact rdf:type owl:ObjectProperty , owl:FunctionalProperty ;
+    owl:inverseOf :hasArtifactOntology ;
+    rdfs:domain :ArtifactOntology ;
+    rdfs:range :Artifact ;
+    rdfs:label "описывает документ"@ru .
+
+# -----------------------------------------------------------------------------
+# Иерархия Домен → Онтология (domain type)
+# -----------------------------------------------------------------------------
+
+:hasDomainOntology rdf:type owl:ObjectProperty ;
+    rdfs:domain :Domain ;
+    rdfs:range :DomainOntology ;
+    rdfs:label "имеет доменную онтологию"@ru ;
+    rdfs:comment "Домен может иметь несколько доменных онтологий (экспертных линз)."@ru .
+
+:providesPerspectiveFor rdf:type owl:ObjectProperty ;
+    owl:inverseOf :hasDomainOntology ;
+    rdfs:domain :DomainOntology ;
+    rdfs:range :Domain ;
+    rdfs:label "предоставляет взгляд на домен"@ru .
+
+# -----------------------------------------------------------------------------
+# Связь Онтология ↔ Артефакт (many-to-many)
+# -----------------------------------------------------------------------------
+
+:linkedToArtifact rdf:type owl:ObjectProperty ;
+    rdfs:domain :DomainOntology ;
+    rdfs:range :Artifact ;
+    rdfs:label "связана с документом"@ru ;
+    rdfs:comment "Доменная онтология может быть привязана к нескольким артефактам для контекстуализации."@ru .
+
+:usesOntology rdf:type owl:ObjectProperty ;
+    owl:inverseOf :linkedToArtifact ;
+    rdfs:domain :Artifact ;
+    rdfs:range :DomainOntology ;
+    rdfs:label "использует онтологию"@ru .
+
+# -----------------------------------------------------------------------------
+# Иерархия Артефакт → Тесты
+# -----------------------------------------------------------------------------
+
+:hasTestData rdf:type owl:ObjectProperty ;
+    rdfs:domain :Artifact ;
+    rdfs:range :TestData ;
+    rdfs:label "имеет тестовые данные"@ru ;
+    rdfs:comment "Артефакт может иметь несколько наборов тестовых данных для валидации."@ru .
+
+:testsArtifact rdf:type owl:ObjectProperty ;
+    owl:inverseOf :hasTestData ;
+    rdfs:domain :TestData ;
+    rdfs:range :Artifact ;
+    rdfs:label "тестирует артефакт"@ru .
+
+# -----------------------------------------------------------------------------
+# Связь Тесты ↔ Онтология
+# -----------------------------------------------------------------------------
+
+:usesOntologyContext rdf:type owl:ObjectProperty ;
+    rdfs:domain :TestData ;
+    rdfs:range :Ontology ;
+    rdfs:label "использует контекст онтологии"@ru ;
+    rdfs:comment "Тестовые данные могут использовать онтологию для семантической валидации."@ru .
+
+# -----------------------------------------------------------------------------
+# Компоненты онтологии
+# -----------------------------------------------------------------------------
+
+:hasConceptCloud rdf:type owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Ontology ;
+    rdfs:range :ConceptCloud ;
+    rdfs:label "имеет облако ключевых слов"@ru .
+
+:hasTTLGraph rdf:type owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Ontology ;
+    rdfs:range :TTLGraph ;
+    rdfs:label "имеет TTL-граф"@ru .
+
+# -----------------------------------------------------------------------------
+# Домен → Проекты → Workflows
+# -----------------------------------------------------------------------------
+
+:containsProject rdf:type owl:ObjectProperty ;
+    rdfs:domain :Domain ;
+    rdfs:range :Project ;
+    rdfs:label "содержит проект"@ru .
+
+:containsWorkflow rdf:type owl:ObjectProperty ;
+    rdfs:domain :Project ;
+    rdfs:range :Workflow ;
+    rdfs:label "содержит рабочий процесс"@ru .
+
+# -----------------------------------------------------------------------------
+# Домен → Инструменты
+# -----------------------------------------------------------------------------
+
+:hasTool rdf:type owl:ObjectProperty ;
+    rdfs:domain :Domain ;
+    rdfs:range :Tool ;
+    rdfs:label "имеет инструмент"@ru ;
+    rdfs:comment "Домен может иметь подключённые инструменты (API, БД, MCP-серверы)."@ru .
+
+# =============================================================================
+# СВОЙСТВА ДАННЫХ (Datatype Properties)
+# =============================================================================
+
+:name rdf:type owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string ;
+    rdfs:label "название"@ru .
+
+:description rdf:type owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string ;
+    rdfs:label "описание"@ru .
+
+:template rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Artifact ;
+    rdfs:range xsd:string ;
+    rdfs:label "шаблон документа"@ru ;
+    rdfs:comment "Markdown-описание структуры и содержания документа."@ru .
+
+:ttlContent rdf:type owl:DatatypeProperty ;
+    rdfs:domain :TTLGraph ;
+    rdfs:range xsd:string ;
+    rdfs:label "TTL-содержимое"@ru ;
+    rdfs:comment "Сериализованное содержимое онтологии в формате Turtle."@ru .
+
+:keywords rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ConceptCloud ;
+    rdfs:range xsd:string ;
+    rdfs:label "ключевые слова"@ru ;
+    rdfs:comment "Список ключевых терминов, разделённых запятыми."@ru .
+
+:inputData rdf:type owl:DatatypeProperty ;
+    rdfs:domain :TestData ;
+    rdfs:range xsd:string ;
+    rdfs:label "входные данные"@ru .
+
+:query rdf:type owl:DatatypeProperty ;
+    rdfs:domain :TestData ;
+    rdfs:range xsd:string ;
+    rdfs:label "запрос"@ru .
+
+:expectedResult rdf:type owl:DatatypeProperty ;
+    rdfs:domain :TestData ;
+    rdfs:range xsd:string ;
+    rdfs:label "ожидаемый результат"@ru .
+
+:generatedAt rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Ontology ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "дата генерации"@ru .
+
+:isEnabled rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Tool ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "включён"@ru .
+
+:toolType rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Tool ;
+    rdfs:range xsd:string ;
+    rdfs:label "тип инструмента"@ru ;
+    rdfs:comment "Категория инструмента: mcp, api, database и т.д."@ru .
+
+# =============================================================================
+# ОГРАНИЧЕНИЯ И ПРАВИЛА
+# =============================================================================
+
+# Артефактная онтология должна быть связана ровно с одним артефактом
+:ArtifactOntology rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :describesArtifact ;
+    owl:cardinality "1"^^xsd:nonNegativeInteger
+] .
+
+# Артефакт может иметь максимум одну артефактную онтологию
+:Artifact rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :hasArtifactOntology ;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger
+] .
+
+# Тестовые данные должны быть привязаны к артефакту
+:TestData rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :testsArtifact ;
+    owl:cardinality "1"^^xsd:nonNegativeInteger
+] .

@@ -1,0 +1,1 @@
+ALTER TABLE public.prompts ADD COLUMN model text NOT NULL DEFAULT 'google/gemini-3-flash-preview';

@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns="http://ogai.lovable.app/ontology/system#"
+         xml:base="http://ogai.lovable.app/ontology/system"
+         xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:dc="http://purl.org/dc/elements/1.1/">
+
+    <!-- Ontology Declaration -->
+    <owl:Ontology rdf:about="http://ogai.lovable.app/ontology/system">
+        <dc:title xml:lang="ru">Онтология метаданных OGAI</dc:title>
+        <dc:description xml:lang="ru">Формальная модель предметной области системы управления рабочими процессами с AI-агентами</dc:description>
+        <dc:creator>OGAI System</dc:creator>
+        <owl:versionInfo>1.0.0</owl:versionInfo>
+    </owl:Ontology>
+
+    <!-- ===== CLASSES ===== -->
+
+    <!-- Core Hierarchy -->
+    <owl:Class rdf:about="#Account">
+        <rdfs:label xml:lang="ru">Аккаунт</rdfs:label>
+        <rdfs:comment xml:lang="ru">Организационная единица верхнего уровня, объединяющая пользователей и домены</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Domain">
+        <rdfs:label xml:lang="ru">Домен</rdfs:label>
+        <rdfs:comment xml:lang="ru">Предметная область, содержащая проекты, артефакты и онтологии</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Project">
+        <rdfs:label xml:lang="ru">Проект</rdfs:label>
+        <rdfs:comment xml:lang="ru">Контейнер для рабочих процессов в рамках домена</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Workflow">
+        <rdfs:label xml:lang="ru">Рабочий процесс</rdfs:label>
+        <rdfs:comment xml:lang="ru">Граф шагов трансформации, определяющий последовательность обработки</rdfs:comment>
+    </owl:Class>
+
+    <!-- Workflow Components -->
+    <owl:Class rdf:about="#Stage">
+        <rdfs:label xml:lang="ru">Этап</rdfs:label>
+        <rdfs:comment xml:lang="ru">Визуальная группировка шагов процесса</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Step">
+        <rdfs:label xml:lang="ru">Шаг</rdfs:label>
+        <rdfs:comment xml:lang="ru">Атомарная единица трансформации артефактов с AI-агентом</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Edge">
+        <rdfs:label xml:lang="ru">Связь</rdfs:label>
+        <rdfs:comment xml:lang="ru">Направленное ребро между шагами процесса</rdfs:comment>
+    </owl:Class>
+
+    <!-- Knowledge Artifacts -->
+    <owl:Class rdf:about="#Artifact">
+        <rdfs:label xml:lang="ru">Артефакт</rdfs:label>
+        <rdfs:comment xml:lang="ru">Шаблон структурированных данных домена</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Ontology">
+        <rdfs:label xml:lang="ru">Онтология</rdfs:label>
+        <rdfs:comment xml:lang="ru">Формальная модель знаний в формате TTL/RDF</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="#TestData">
+        <rdfs:label xml:lang="ru">Тестовые данные</rdfs:label>
+        <rdfs:comment xml:lang="ru">Набор входных текстов с вопросами и ответами для валидации онтологии</rdfs:comment>
+    </owl:Class>
+
+    <!-- AI Components -->
+    <owl:Class rdf:about="#Agent">
+        <rdfs:label xml:lang="ru">AI-агент</rdfs:label>
+        <rdfs:comment xml:lang="ru">Конфигурация модели для выполнения шага</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Prompt">
+        <rdfs:label xml:lang="ru">Промпт</rdfs:label>
+        <rdfs:comment xml:lang="ru">Шаблон системных инструкций для агента</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="#ChatSession">
+        <rdfs:label xml:lang="ru">Сессия чата</rdfs:label>
+        <rdfs:comment xml:lang="ru">Контекст взаимодействия пользователя с агентом на шаге</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="#ChatMessage">
+        <rdfs:label xml:lang="ru">Сообщение</rdfs:label>
+        <rdfs:comment xml:lang="ru">Единица диалога в сессии</rdfs:comment>
+    </owl:Class>
+
+    <!-- Tools -->
+    <owl:Class rdf:about="#Tool">
+        <rdfs:label xml:lang="ru">Инструмент</rdfs:label>
+        <rdfs:comment xml:lang="ru">Внешний инструмент или MCP-сервер</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="#DomainTool">
+        <rdfs:subClassOf rdf:resource="#Tool"/>
+        <rdfs:label xml:lang="ru">Инструмент домена</rdfs:label>
+    </owl:Class>
+
+    <owl:Class rdf:about="#ProjectTool">
+        <rdfs:subClassOf rdf:resource="#Tool"/>
+        <rdfs:label xml:lang="ru">Инструмент проекта</rdfs:label>
+    </owl:Class>
+
+    <!-- Users -->
+    <owl:Class rdf:about="#User">
+        <rdfs:label xml:lang="ru">Пользователь</rdfs:label>
+        <rdfs:comment xml:lang="ru">Учетная запись пользователя системы</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Profile">
+        <rdfs:label xml:lang="ru">Профиль</rdfs:label>
+        <rdfs:comment xml:lang="ru">Публичные данные пользователя</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="#AccountMember">
+        <rdfs:label xml:lang="ru">Участник аккаунта</rdfs:label>
+        <rdfs:comment xml:lang="ru">Связь пользователя с аккаунтом и его ролью</rdfs:comment>
+    </owl:Class>
+
+    <!-- ===== OBJECT PROPERTIES ===== -->
+
+    <!-- Hierarchy Relations -->
+    <owl:ObjectProperty rdf:about="#belongsToAccount">
+        <rdfs:label xml:lang="ru">принадлежит аккаунту</rdfs:label>
+        <rdfs:domain rdf:resource="#Domain"/>
+        <rdfs:range rdf:resource="#Account"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#belongsToDomain">
+        <rdfs:label xml:lang="ru">принадлежит домену</rdfs:label>
+        <rdfs:domain rdf:resource="#Project"/>
+        <rdfs:range rdf:resource="#Domain"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#belongsToProject">
+        <rdfs:label xml:lang="ru">принадлежит проекту</rdfs:label>
+        <rdfs:domain rdf:resource="#Workflow"/>
+        <rdfs:range rdf:resource="#Project"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#belongsToWorkflow">
+        <rdfs:label xml:lang="ru">принадлежит процессу</rdfs:label>
+        <rdfs:domain rdf:resource="#Step"/>
+        <rdfs:range rdf:resource="#Workflow"/>
+    </owl:ObjectProperty>
+
+    <!-- Step Relations -->
+    <owl:ObjectProperty rdf:about="#assignedToStage">
+        <rdfs:label xml:lang="ru">назначен на этап</rdfs:label>
+        <rdfs:domain rdf:resource="#Step"/>
+        <rdfs:range rdf:resource="#Stage"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#hasSourceStep">
+        <rdfs:label xml:lang="ru">исходный шаг</rdfs:label>
+        <rdfs:domain rdf:resource="#Edge"/>
+        <rdfs:range rdf:resource="#Step"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#hasTargetStep">
+        <rdfs:label xml:lang="ru">целевой шаг</rdfs:label>
+        <rdfs:domain rdf:resource="#Edge"/>
+        <rdfs:range rdf:resource="#Step"/>
+    </owl:ObjectProperty>
+
+    <!-- Artifact Transformation -->
+    <owl:ObjectProperty rdf:about="#consumesArtifact">
+        <rdfs:label xml:lang="ru">потребляет артефакт</rdfs:label>
+        <rdfs:comment xml:lang="ru">Входной артефакт шага</rdfs:comment>
+        <rdfs:domain rdf:resource="#Step"/>
+        <rdfs:range rdf:resource="#Artifact"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#producesArtifact">
+        <rdfs:label xml:lang="ru">производит артефакт</rdfs:label>
+        <rdfs:comment xml:lang="ru">Выходной артефакт шага</rdfs:comment>
+        <rdfs:domain rdf:resource="#Step"/>
+        <rdfs:range rdf:resource="#Artifact"/>
+    </owl:ObjectProperty>
+
+    <!-- Ontology Relations -->
+    <owl:ObjectProperty rdf:about="#hasOntology">
+        <rdfs:label xml:lang="ru">имеет онтологию</rdfs:label>
+        <rdfs:domain rdf:resource="#Artifact"/>
+        <rdfs:range rdf:resource="#Ontology"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#validatedBy">
+        <rdfs:label xml:lang="ru">валидируется</rdfs:label>
+        <rdfs:domain rdf:resource="#Ontology"/>
+        <rdfs:range rdf:resource="#TestData"/>
+    </owl:ObjectProperty>
+
+    <!-- Agent Relations -->
+    <owl:ObjectProperty rdf:about="#hasAgent">
+        <rdfs:label xml:lang="ru">имеет агента</rdfs:label>
+        <rdfs:domain rdf:resource="#Step"/>
+        <rdfs:range rdf:resource="#Agent"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#usesPrompt">
+        <rdfs:label xml:lang="ru">использует промпт</rdfs:label>
+        <rdfs:domain rdf:resource="#Agent"/>
+        <rdfs:range rdf:resource="#Prompt"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#hasChatSession">
+        <rdfs:label xml:lang="ru">имеет сессию</rdfs:label>
+        <rdfs:domain rdf:resource="#Step"/>
+        <rdfs:range rdf:resource="#ChatSession"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#containsMessage">
+        <rdfs:label xml:lang="ru">содержит сообщение</rdfs:label>
+        <rdfs:domain rdf:resource="#ChatSession"/>
+        <rdfs:range rdf:resource="#ChatMessage"/>
+    </owl:ObjectProperty>
+
+    <!-- Tool Relations -->
+    <owl:ObjectProperty rdf:about="#usesDomainTool">
+        <rdfs:label xml:lang="ru">использует инструмент домена</rdfs:label>
+        <rdfs:domain rdf:resource="#Domain"/>
+        <rdfs:range rdf:resource="#DomainTool"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#usesProjectTool">
+        <rdfs:label xml:lang="ru">использует инструмент проекта</rdfs:label>
+        <rdfs:domain rdf:resource="#Project"/>
+        <rdfs:range rdf:resource="#ProjectTool"/>
+    </owl:ObjectProperty>
+
+    <!-- User Relations -->
+    <owl:ObjectProperty rdf:about="#ownsAccount">
+        <rdfs:label xml:lang="ru">владеет аккаунтом</rdfs:label>
+        <rdfs:domain rdf:resource="#User"/>
+        <rdfs:range rdf:resource="#Account"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#memberOf">
+        <rdfs:label xml:lang="ru">участник</rdfs:label>
+        <rdfs:domain rdf:resource="#User"/>
+        <rdfs:range rdf:resource="#Account"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#hasProfile">
+        <rdfs:label xml:lang="ru">имеет профиль</rdfs:label>
+        <rdfs:domain rdf:resource="#User"/>
+        <rdfs:range rdf:resource="#Profile"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    </owl:ObjectProperty>
+
+    <!-- ===== DATA PROPERTIES ===== -->
+
+    <owl:DatatypeProperty rdf:about="#id">
+        <rdfs:label xml:lang="ru">идентификатор</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#name">
+        <rdfs:label xml:lang="ru">название</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#description">
+        <rdfs:label xml:lang="ru">описание</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#createdAt">
+        <rdfs:label xml:lang="ru">дата создания</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#updatedAt">
+        <rdfs:label xml:lang="ru">дата обновления</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#ttlContent">
+        <rdfs:label xml:lang="ru">TTL-контент</rdfs:label>
+        <rdfs:domain rdf:resource="#Ontology"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#conceptCloud">
+        <rdfs:label xml:lang="ru">облако концептов</rdfs:label>
+        <rdfs:domain rdf:resource="#Ontology"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#positionX">
+        <rdfs:label xml:lang="ru">позиция X</rdfs:label>
+        <rdfs:domain rdf:resource="#Step"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#positionY">
+        <rdfs:label xml:lang="ru">позиция Y</rdfs:label>
+        <rdfs:domain rdf:resource="#Step"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#isValid">
+        <rdfs:label xml:lang="ru">валидность</rdfs:label>
+        <rdfs:domain rdf:resource="#Step"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#isEnabled">
+        <rdfs:label xml:lang="ru">активен</rdfs:label>
+        <rdfs:domain rdf:resource="#Tool"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#sortOrder">
+        <rdfs:label xml:lang="ru">порядок сортировки</rdfs:label>
+        <rdfs:domain rdf:resource="#Stage"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#color">
+        <rdfs:label xml:lang="ru">цвет</rdfs:label>
+        <rdfs:domain rdf:resource="#Stage"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#systemPrompt">
+        <rdfs:label xml:lang="ru">системный промпт</rdfs:label>
+        <rdfs:domain rdf:resource="#Agent"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#content">
+        <rdfs:label xml:lang="ru">содержимое</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#role">
+        <rdfs:label xml:lang="ru">роль</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#inputData">
+        <rdfs:label xml:lang="ru">входные данные</rdfs:label>
+        <rdfs:domain rdf:resource="#TestData"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#query">
+        <rdfs:label xml:lang="ru">вопрос</rdfs:label>
+        <rdfs:domain rdf:resource="#TestData"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#result">
+        <rdfs:label xml:lang="ru">ответ</rdfs:label>
+        <rdfs:domain rdf:resource="#TestData"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+
+</rdf:RDF>

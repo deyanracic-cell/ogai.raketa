@@ -1,0 +1,273 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    /* Light Corporate Blue Theme - No Dark Colors */
+    --background: 210 20% 98%;
+    --foreground: 215 25% 27%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+
+    /* Corporate Blue Accent */
+    --primary: 215 85% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 20% 95%;
+    --secondary-foreground: 215 25% 40%;
+
+    --muted: 215 15% 94%;
+    --muted-foreground: 215 15% 50%;
+
+    --accent: 215 50% 94%;
+    --accent-foreground: 215 80% 45%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Graph/Canvas specific */
+    --canvas: 210 20% 97%;
+    --node: 0 0% 100%;
+    --node-border: 215 20% 88%;
+    --node-active: 215 85% 50%;
+    --edge: 215 15% 78%;
+    --edge-active: 215 75% 55%;
+
+    /* Stage colors - corporate palette */
+    --stage-1: 215 80% 55%;
+    --stage-2: 195 75% 50%;
+    --stage-3: 160 55% 48%;
+    --stage-4: 215 30% 60%;
+
+    /* Glass effects */
+    --glass: 0 0% 100%;
+    --glass-border: 215 20% 90%;
+
+    --border: 215 20% 90%;
+    --input: 215 20% 96%;
+    --ring: 215 85% 50%;
+
+    --radius: 0.5rem;
+
+    /* Light Sidebar */
+    --sidebar-background: 215 25% 97%;
+    --sidebar-foreground: 215 25% 30%;
+    --sidebar-primary: 215 85% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 30% 92%;
+    --sidebar-accent-foreground: 215 80% 45%;
+    --sidebar-border: 215 20% 90%;
+    --sidebar-ring: 215 85% 50%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(215 85% 50%), hsl(215 80% 58%));
+    --gradient-glow: radial-gradient(ellipse at center, hsl(215 85% 50% / 0.06), transparent 70%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(215 20% 98%));
+    --gradient-stage-1: linear-gradient(135deg, hsl(215 80% 55%), hsl(220 75% 60%));
+    --gradient-stage-2: linear-gradient(135deg, hsl(195 75% 50%), hsl(200 70% 55%));
+    --gradient-stage-3: linear-gradient(135deg, hsl(160 55% 48%), hsl(165 50% 53%));
+    --gradient-stage-4: linear-gradient(135deg, hsl(215 30% 60%), hsl(215 25% 65%));
+
+    /* Shadows - soft, light */
+    --shadow-glow: 0 0 25px -8px hsl(215 85% 50% / 0.2);
+    --shadow-card: 0 1px 3px 0 hsl(215 25% 50% / 0.06), 0 1px 2px -1px hsl(215 25% 50% / 0.06);
+    --shadow-node: 0 4px 12px -2px hsl(215 25% 50% / 0.1), 0 2px 4px -2px hsl(215 25% 50% / 0.06);
+  }
+
+  .dark {
+    /* Dark mode - Corporate style */
+    --background: 215 25% 9%;
+    --foreground: 210 15% 95%;
+
+    --card: 215 25% 12%;
+    --card-foreground: 210 15% 95%;
+
+    --popover: 215 25% 14%;
+    --popover-foreground: 210 15% 95%;
+
+    --primary: 215 85% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 20% 18%;
+    --secondary-foreground: 210 10% 85%;
+
+    --muted: 215 20% 18%;
+    --muted-foreground: 215 10% 55%;
+
+    --accent: 215 40% 22%;
+    --accent-foreground: 215 85% 70%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Graph/Canvas specific */
+    --canvas: 215 25% 7%;
+    --node: 215 25% 14%;
+    --node-border: 215 20% 25%;
+    --node-active: 215 85% 55%;
+    --edge: 215 15% 35%;
+    --edge-active: 215 80% 55%;
+
+    /* Stage colors */
+    --stage-1: 215 85% 55%;
+    --stage-2: 195 80% 50%;
+    --stage-3: 160 60% 45%;
+    --stage-4: 215 25% 60%;
+
+    /* Glass effects */
+    --glass: 215 25% 12% / 0.92;
+    --glass-border: 215 20% 28% / 0.5;
+
+    --border: 215 20% 22%;
+    --input: 215 20% 16%;
+    --ring: 215 85% 55%;
+
+    /* Sidebar */
+    --sidebar-background: 215 28% 10%;
+    --sidebar-foreground: 210 10% 88%;
+    --sidebar-primary: 215 85% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 30% 18%;
+    --sidebar-accent-foreground: 215 85% 70%;
+    --sidebar-border: 215 20% 18%;
+    --sidebar-ring: 215 85% 55%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(215 85% 55%), hsl(215 80% 60%));
+    --gradient-glow: radial-gradient(ellipse at center, hsl(215 85% 55% / 0.12), transparent 70%);
+    --gradient-card: linear-gradient(180deg, hsl(215 25% 14%), hsl(215 25% 12%));
+    --gradient-stage-1: linear-gradient(135deg, hsl(215 85% 55%), hsl(220 80% 60%));
+    --gradient-stage-2: linear-gradient(135deg, hsl(195 80% 50%), hsl(200 75% 55%));
+    --gradient-stage-3: linear-gradient(135deg, hsl(160 60% 45%), hsl(165 55% 50%));
+    --gradient-stage-4: linear-gradient(135deg, hsl(215 25% 60%), hsl(215 20% 65%));
+
+    /* Shadows */
+    --shadow-glow: 0 0 30px -10px hsl(215 85% 55% / 0.35);
+    --shadow-card: 0 4px 24px -4px hsl(0 0% 0% / 0.4);
+    --shadow-node: 0 8px 32px -8px hsl(0 0% 0% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply backdrop-blur-xl border rounded-xl;
+    background: var(--glass);
+    border-color: hsl(var(--glass-border));
+  }
+
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .node-glow {
+    @apply transition-all duration-300;
+  }
+
+  .node-glow:hover {
+    box-shadow: 0 0 25px -5px hsl(var(--primary) / 0.3);
+  }
+
+  .canvas-grid {
+    background-image: 
+      radial-gradient(circle at 1px 1px, hsl(var(--border) / 0.5) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .concept-tag {
+    @apply px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer;
+    background: hsl(var(--secondary));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .concept-tag:hover {
+    @apply scale-105;
+    background: hsl(var(--primary) / 0.15);
+    border-color: hsl(var(--primary) / 0.4);
+    color: hsl(var(--primary));
+  }
+
+  /* Lovable-style button hover glow */
+  .btn-glow {
+    @apply relative overflow-hidden;
+  }
+
+  .btn-glow::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.2), transparent);
+  }
+
+  .btn-glow:hover::before {
+    @apply opacity-100;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+/* Smooth transitions for workflow editor step nodes */
+.react-flow__node-step {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.react-flow__node-step.dragging {
+  transition: none;
+  z-index: 100 !important;
+}
+
+/* Smooth stage height transitions */
+.react-flow__node-stage {
+  transition: height 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
